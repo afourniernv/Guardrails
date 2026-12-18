@@ -1,0 +1,25 @@
+version: 1
+
+network_middlewares:
+  guardrails_request:
+    middleware: nemoguardrails-example
+    order: 10
+    config: {}
+    on_error: fail_closed
+    endpoints:
+      include:
+        - host.openshell.internal
+
+network_policies:
+  completion_fixture:
+    endpoints:
+      - host: host.openshell.internal
+        port: 18081
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /v1/chat/completions
+    binaries:
+      - path: /usr/bin/curl

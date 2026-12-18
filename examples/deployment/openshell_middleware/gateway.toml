@@ -1,0 +1,8 @@
+[[openshell.supervisor.middleware]]
+name = "nemoguardrails-example"
+grpc_endpoint = "http://host.openshell.internal:50051"
+allow_insecure_transport = true
+max_payload_bytes = 262144
+timeout = "500ms"
+binding_policy = "exact"
+bindings = ["http_request_pre_credentials"]

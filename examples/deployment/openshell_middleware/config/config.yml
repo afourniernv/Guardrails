@@ -1,0 +1,11 @@
+models: []
+
+rails:
+  input:
+    flows:
+      - regex check input
+  config:
+    regex_detection:
+      input:
+        patterns:
+          - '\bOPEN_SHELL_DEMO_DENY\b'
